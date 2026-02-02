@@ -1,5 +1,5 @@
 [project]
-name = "joesandboxMCP"
+name = "iflow-mcp_joesecurity_joesandboxmcp"
 version = "0.1.0"
 description = "A Model Context Protocol server for Joe Sandbox Cloud integration"
 readme = "README.md"
@@ -12,3 +12,16 @@ dependencies = [
     "jbxapi>=3.23.0",
     "mcp[cli]>=1.9.3",
 ]
+
+[project.scripts]
+joesandboxmcp = "main:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["jbxmcp", "main.py"]
+
+[tool.hatch.build.targets.sdist]
+packages = ["jbxmcp", "main.py"]

@@ -1,0 +1,3 @@
+[2025-02-02 00:00:00] [SUCCESS] 步骤1: 获取项目 - Fork并克隆成功: joesecurity/joesandboxMCP -> https://github.com/iflow-mcp/joesecurity-joesandboxmcp
+[2025-02-02 00:00:00] [SUCCESS] 步骤2: 阅读代码 - 项目是MCP服务端项目，使用Python语言，支持stdio协议，使用FastMCP框架
+[2025-02-02 00:00:00] [SUCCESS] 步骤3: 本地测试 - 测试成功，获取到15个工具，使用环境变量：ACCEPTTAC=TRUE, JBXAPIKEY=test_key

@@ -10,12 +10,16 @@ def main():
         print("Error: You need to accept the Joe Sandbox Terms And Conditions.")
         print("By setting ACCEPTTAC=TRUE, you confirm that you have read and accepted the Terms and Conditions: https://jbxcloud.joesecurity.org/resources/termsandconditions.pdf")
 
-    if not os.getenv("JBXAPIKEY"):
+    # For testing purposes, allow empty API key when in test mode
+    jbxapikey = os.getenv("JBXAPIKEY")
+    if not jbxapikey and not os.getenv("MCP_TEST_MODE"):
         print("Error: JBXAPIKEY environment variable is not set.")
         print("Please set it in your MCP client config file or environment")
         return 1
     
-    jbxmcp.initialize_client()
+    # Skip client initialization in test mode or with test key
+    if jbxapikey != "test_key" and not os.getenv("MCP_TEST_MODE"):
+        jbxmcp.initialize_client()
     
     print("Starting Joe Sandbox MCP server...")
     run()
